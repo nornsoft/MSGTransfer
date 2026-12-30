@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Speech bubble with tail (message) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36,28 H72 A10,10 0 0 1 82,38 V62 A10,10 0 0 1 72,72 H50 L38,84 V72 H36 A10,10 0 0 1 26,62 V38 A10,10 0 0 1 36,28 Z" />
+
+    <!-- Text lines inside the bubble -->
+    <path
+        android:fillColor="#FF1565C0"
+        android:pathData="M35,40 H73 V45 H35 Z" />
+    <path
+        android:fillColor="#FF1565C0"
+        android:pathData="M35,52 H63 V57 H35 Z" />
+
+    <!-- Transfer arrow (bottom-right, outside the bubble) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M56,84 L66,78 L76,84 L70,84 L70,94 L62,94 L62,84 Z" />
+</vector>

@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/version/*.apk
+*.p12
+*.jks
+*.pem
+signing.properties
+
+# Local tooling (portable Python, audit scratch output)
+/tools/python/
+/.scratch/
+/.kotlin/

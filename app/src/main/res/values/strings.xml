@@ -1,0 +1,125 @@
+<resources>
+    <string name="app_name">MSGTransfer</string>
+
+    <!-- Общее -->
+    <string name="action_cancel">Отмена</string>
+    <string name="action_continue">Продолжить</string>
+    <string name="action_ok">Понятно</string>
+    <string name="action_back">Назад</string>
+    <string name="error_action_failed">Не удалось сохранить изменение. Повторите попытку.</string>
+    <string name="error_storage">Не удалось прочитать данные приложения. Пересылка не работает. Перезапустите приложение. Если ошибка повторится, очистите данные приложения в настройках системы и привяжите устройство заново.</string>
+
+    <!-- Согласие -->
+    <string name="consent_title">Пересылка SMS в Telegram</string>
+    <string name="consent_what">Приложение читает входящие SMS на этом устройстве и отправляет отправителя, текст и время получения на сервер superbot.filesdriver.ru, который пересылает их в ваш Telegram-бот.</string>
+    <string name="consent_excluded">Сообщения с кодами подтверждения и банковские сообщения пересылаются по умолчанию. Их можно исключить в настройках. Определение автоматическое, поэтому часть таких сообщений может быть распознана неверно.</string>
+    <string name="consent_control">Пересылку можно выключить в любой момент на главном экране. Включение, привязка, отвязка и смена настроек подтверждаются биометрией или PIN-кодом устройства.</string>
+    <string name="consent_checkbox">Я владелец этого устройства и согласен на пересылку входящих SMS</string>
+    <string name="consent_accept">Согласен</string>
+
+    <!-- Привязка -->
+    <string name="bind_title">Привязка устройства</string>
+    <string name="bind_steps">Чтобы получать сообщения в Telegram, подключите устройство. Откройте бота %1$s на устройстве-получателе и отправьте команду /bind. Появившийся код введите в поле ниже.\n\nКод действует 3 минуты и подходит один раз.</string>
+    <string name="bind_share_action">Отправить ссылку себе на телефон</string>
+    <string name="bind_share_text">Чтобы получать сообщения в Telegram, откройте бота %1$s и отправьте команду /bind.</string>
+    <string name="bind_code_label">Код привязки</string>
+    <string name="bind_action">Привязать</string>
+    <string name="bind_limit_hint">Сервер принимает не более 4 попыток за 10 минут. Учитываются и неудачные. При привязке на сервер передаётся модель этого устройства как его название.</string>
+    <string name="bind_notice_token_reset">Сервер отозвал привязку этого устройства. Пересылка остановлена, очередь очищена. Привяжите устройство заново.</string>
+    <string name="bind_notice_key_lost">Сохранённый токен больше не читается на этом устройстве. Пересылка остановлена, очередь очищена. Привяжите устройство заново.</string>
+    <string name="bind_error_format">Введите ровно 8 цифр.</string>
+    <string name="bind_error_invalid_code">Код неверный, просрочен или уже использован. Запросите новый командой /bind.</string>
+    <string name="bind_error_rate_limited">Слишком много попыток. Повторите через %1$d с.</string>
+    <string name="bind_error_rate_limited_unknown">Слишком много попыток. Повторите позже.</string>
+    <string name="bind_error_network">Нет связи с сервером. Проверьте интернет и повторите. Код мог быть уже использован: если он не подойдёт, запросите новый.</string>
+    <string name="bind_error_server">Сервер вернул неожиданный ответ. Повторите позже с новым кодом.</string>
+    <string name="bind_error_client">Сервер отклонил запрос. Повторите с новым кодом.</string>
+    <string name="bind_error_storage">Не удалось сохранить токен на устройстве. Запросите новый код и повторите.</string>
+
+    <!-- Главный экран -->
+    <string name="main_forwarding_title">Пересылка SMS</string>
+    <string name="main_forwarding_on">Включена</string>
+    <string name="main_forwarding_off">Выключена</string>
+    <string name="main_notice_stopped_in_bot">Пересылка остановлена в боте (команда /stop или бот заблокирован). Очередь очищена. Чтобы возобновить, включите пересылку в боте и здесь.</string>
+    <string name="main_warning_sms_permission">Нет разрешения на приём SMS. Сообщения не пересылаются.</string>
+    <string name="main_action_grant_sms">Выдать разрешение</string>
+    <string name="main_warning_battery">Система может останавливать приложение в фоне. Отключите для него оптимизацию батареи.</string>
+    <string name="main_action_battery">Отключить оптимизацию</string>
+    <string name="main_counters_title">Счётчики</string>
+    <string name="main_counter_sent">Отправлено</string>
+    <string name="main_counter_filtered">Отфильтровано ботом</string>
+    <string name="main_counter_skipped">Пропущено (коды и банки)</string>
+    <string name="main_counter_dropped">Отброшено</string>
+    <string name="main_counter_queue">В очереди</string>
+    <string name="main_counter_last_sent">Последняя отправка</string>
+    <string name="main_counter_never">нет</string>
+    <string name="main_action_settings">Настройки</string>
+    <string name="main_action_unbind">Отвязать устройство</string>
+    <string name="main_log_title">Журнал доставки</string>
+    <string name="main_log_empty">Пока нет событий.</string>
+    <string name="main_log_http">HTTP %1$d</string>
+    <string name="main_log_id">id %1$s</string>
+
+    <!-- Диалоги -->
+    <string name="sms_rationale_title">Разрешение на приём SMS</string>
+    <string name="sms_rationale_text">Чтобы пересылать входящие SMS, приложению нужно разрешение на их приём. Оно используется только для пересылки в ваш Telegram-бот. Отправлять SMS и читать старые сообщения приложение не может.</string>
+    <string name="sms_denied_title">Разрешение не выдано</string>
+    <string name="sms_denied_text">Без разрешения на приём SMS пересылка не включится.</string>
+    <string name="sms_denied_permanently_text">Без разрешения на приём SMS пересылка не включится. Его можно выдать в настройках приложения, в разделе «Разрешения». Если разрешение недоступно для выбора, на экране «О приложении» откройте меню ⋮ и выберите «Разрешить ограниченные настройки»: так система защищает SMS от приложений, установленных из APK.</string>
+    <string name="sms_denied_open_settings">Открыть настройки</string>
+    <string name="unbind_title">Отвязать устройство?</string>
+    <string name="unbind_text">Токен и очередь будут удалены с этого устройства, пересылка выключится. Запись об устройстве на сервере приложение не удаляет. Для новой привязки потребуется код из бота.</string>
+    <string name="unbind_confirm">Отвязать</string>
+    <string name="no_lock_title">Нет блокировки экрана</string>
+    <string name="no_lock_text">Установите PIN-код, графический ключ или пароль в настройках устройства. Без блокировки экрана нельзя включить пересылку, привязать или отвязать устройство и изменить настройки.</string>
+
+    <!-- Подтверждение владельца -->
+    <string name="auth_title">Подтвердите, что вы владелец</string>
+    <string name="auth_subtitle">Биометрия или блокировка экрана</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_note">Изменение настроек подтверждается биометрией или PIN-кодом. Настройки действуют на новые сообщения.</string>
+    <string name="settings_forward_sensitive_title">Пересылать коды и банковские SMS</string>
+    <string name="settings_forward_sensitive_text">Если выключить, такие сообщения не будут пересылаться и сохраняться.</string>
+    <string name="settings_mask_sender_title">Скрывать номер отправителя</string>
+    <string name="settings_mask_sender_text">Вместо полного номера отправляется маска вида +790****4567.</string>
+
+    <!-- Обновление -->
+    <string name="update_installed_version">Версия %1$s</string>
+    <string name="update_action_check">Проверить обновления</string>
+    <string name="update_checking">Проверяем…</string>
+    <string name="update_up_to_date">Установлена последняя версия.</string>
+    <string name="update_check_failed">Не удалось проверить обновления. Повторите позже.</string>
+    <string name="update_available">Доступна версия %1$s</string>
+    <string name="update_action_download">Скачать</string>
+    <string name="update_downloading">Загрузка: %1$d %%</string>
+    <string name="update_download_failed">Не удалось скачать обновление или файл повреждён. Повторите попытку.</string>
+    <string name="update_ready">Версия %1$s готова к установке</string>
+    <string name="update_ready_hint">Система может попросить разрешить установку из этого приложения. Привязка и настройки сохранятся.</string>
+    <string name="update_action_install">Установить</string>
+    <string name="update_install_failed_title">Не удалось начать установку</string>
+    <string name="update_install_failed_text">Система не открыла установщик. Перезапустите приложение и скачайте обновление снова.</string>
+
+    <!-- Коды событий журнала -->
+    <string name="event_sent">Доставлено</string>
+    <string name="event_filtered">Отфильтровано ботом</string>
+    <string name="event_duplicate">Уже было доставлено</string>
+    <string name="event_queued">Поставлено в очередь</string>
+    <string name="event_skipped_sensitive">Пропущено: код или банк</string>
+    <string name="event_retry">Не доставлено, будет повтор</string>
+    <string name="event_in_progress">Обрабатывается сервером, повтор</string>
+    <string name="event_rate_limited">Лимит запросов, пауза</string>
+    <string name="event_rejected">Отклонено сервером, удалено</string>
+    <string name="event_expired">Удалено: хранилось дольше 24 ч</string>
+    <string name="event_decrypt_failed">Удалено: не удалось расшифровать</string>
+    <string name="event_storage_error">Не сохранено: ошибка шифрования</string>
+    <string name="event_token_reset">Привязка отозвана сервером</string>
+    <string name="event_forwarding_stopped">Пересылка остановлена в боте</string>
+    <string name="event_bound">Устройство привязано</string>
+    <string name="event_unbound">Устройство отвязано</string>
+    <string name="event_forwarding_on">Пересылка включена</string>
+    <string name="event_forwarding_off">Пересылка выключена, очередь очищена</string>
+    <string name="event_worker_error">Внутренняя ошибка отправки, будет повтор</string>
+    <string name="event_unknown">Событие</string>
+</resources>
