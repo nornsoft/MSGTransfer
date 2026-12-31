@@ -24,7 +24,7 @@ import com.example.msgtransfer.data.settings.AppSettings
 import com.example.msgtransfer.ui.theme.MSGTransferTheme
 
 /**
- * Privacy switches and app updates. Every privacy change is confirmed by the owner before it is
+ * Privacy switches and the check for a new version. Every privacy change is confirmed by the owner before it is
  * applied.
  */
 @Composable
@@ -35,8 +35,7 @@ fun SettingsScreen(
     onForwardSensitiveChange: (Boolean) -> Unit,
     onMaskSenderChange: (Boolean) -> Unit,
     onCheckUpdate: () -> Unit,
-    onDownloadUpdate: () -> Unit,
-    onInstallUpdate: () -> Unit,
+    onOpenAbout: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -67,8 +66,8 @@ fun SettingsScreen(
             text = stringResource(R.string.update_installed_version, versionName),
             style = MaterialTheme.typography.titleMedium,
         )
-        if (update.hasUpdate) {
-            UpdateCard(update, onDownload = onDownloadUpdate, onInstall = onInstallUpdate)
+        if (update is UpdateState.Available) {
+            UpdateCard(update.versionName)
         } else {
             when (update) {
                 UpdateState.UpToDate -> Text(stringResource(R.string.update_up_to_date))
@@ -91,6 +90,7 @@ fun SettingsScreen(
                 )
             }
         }
+        OutlinedButton(onClick = onOpenAbout) { Text(stringResource(R.string.about_title)) }
     }
 }
 
@@ -132,8 +132,7 @@ private fun SettingsScreenPreview() {
             onForwardSensitiveChange = {},
             onMaskSenderChange = {},
             onCheckUpdate = {},
-            onDownloadUpdate = {},
-            onInstallUpdate = {},
+            onOpenAbout = {},
             onBack = {},
         )
     }

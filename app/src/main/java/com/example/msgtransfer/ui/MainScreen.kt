@@ -44,8 +44,6 @@ fun MainScreen(
     batteryExempt: Boolean,
     actionFailed: Boolean,
     update: UpdateState,
-    onDownloadUpdate: () -> Unit,
-    onInstallUpdate: () -> Unit,
     onForwardingChange: (Boolean) -> Unit,
     onGrantSms: () -> Unit,
     onRequestBatteryExemption: () -> Unit,
@@ -94,10 +92,8 @@ fun MainScreen(
                 }
             }
         }
-        if (update.hasUpdate) {
-            item {
-                UpdateCard(update, onDownload = onDownloadUpdate, onInstall = onInstallUpdate)
-            }
+        if (update is UpdateState.Available) {
+            item { UpdateCard(update.versionName) }
         }
         if (actionFailed) {
             item { WarningCard(text = stringResource(R.string.error_action_failed)) }
@@ -256,8 +252,6 @@ private fun MainScreenPreview() {
             batteryExempt = false,
             actionFailed = false,
             update = UpdateState.Idle,
-            onDownloadUpdate = {},
-            onInstallUpdate = {},
             onForwardingChange = {},
             onGrantSms = {},
             onRequestBatteryExemption = {},

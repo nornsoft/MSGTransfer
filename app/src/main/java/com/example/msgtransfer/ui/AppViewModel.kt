@@ -17,10 +17,8 @@ import com.example.msgtransfer.data.settings.Notice
 import com.example.msgtransfer.security.OwnerSession
 import com.example.msgtransfer.security.hasSmsPermission
 import com.example.msgtransfer.security.isDeviceSecure
-import com.example.msgtransfer.update.UpdateManifest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -31,7 +29,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 data class UiState(
     val loading: Boolean = true,
@@ -64,13 +61,7 @@ sealed interface UpdateState {
     data object Checking : UpdateState
     data object UpToDate : UpdateState
     data object CheckFailed : UpdateState
-    data class Available(
-        val manifest: UpdateManifest,
-        val downloadFailed: Boolean = false,
-    ) : UpdateState
-
-    data class Downloading(val percent: Int) : UpdateState
-    data class Ready(val versionName: String, val apk: File) : UpdateState
+    data class Available(val versionName: String) : UpdateState
 }
 
 class AppViewModel(application: Application) : AndroidViewModel(application) {
@@ -113,10 +104,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun checkForUpdate(silent: Boolean = false) {
-        when (_update.value) {
-            UpdateState.Checking, is UpdateState.Downloading, is UpdateState.Ready -> return
-            else -> Unit
-        }
+        if (_update.value == UpdateState.Checking) return
         _update.value = UpdateState.Checking
         viewModelScope.launch {
             _update.value = guarded<UpdateState>({
@@ -125,28 +113,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 val manifest = withContext(Dispatchers.IO) { app.updates.findUpdate() }
                 lastUpdateCheckAt = SystemClock.elapsedRealtime()
                 when {
-                    manifest != null -> UpdateState.Available(manifest)
+                    manifest != null -> UpdateState.Available(manifest.versionName)
                     silent -> UpdateState.Idle
                     else -> UpdateState.UpToDate
                 }
-            }
-        }
-    }
-
-    fun downloadUpdate() {
-        val manifest = (_update.value as? UpdateState.Available)?.manifest ?: return
-        _update.value = UpdateState.Downloading(0)
-        viewModelScope.launch {
-            _update.value = guarded<UpdateState>({
-                UpdateState.Available(manifest, downloadFailed = true)
-            }) {
-                val apk = withContext(Dispatchers.IO) {
-                    app.updates.download(manifest) { percent ->
-                        ensureActive()
-                        _update.value = UpdateState.Downloading(percent)
-                    }
-                }
-                UpdateState.Ready(manifest.versionName, apk)
             }
         }
     }

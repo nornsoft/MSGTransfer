@@ -13,23 +13,16 @@ import kotlin.io.encoding.Base64
 data class UpdateManifest(
     val versionCode: Long,
     val versionName: String,
-    val downloadUrl: String,
-    val size: Long,
-    val sha256: String,
 ) {
     companion object {
-        private const val MAX_APK_BYTES = 200L * 1024 * 1024
-        private val SHA256_HEX = Regex("[0-9a-f]{64}")
-
         /**
-         * Returns the manifest only if [signature] matches the exact [bytes] and every field is
-         * valid. [urlPrefix] limits where the APK may be downloaded from.
+         * Returns the manifest only if [signature] matches the exact [bytes] and the version is
+         * valid. Other fields are ignored: the app does not download updates.
          */
         fun parseSigned(
             bytes: ByteArray,
             signature: ByteArray,
             key: PublicKey,
-            urlPrefix: String,
         ): UpdateManifest? {
             if (!isSignatureValid(bytes, signature, key)) return null
             return try {
@@ -37,16 +30,7 @@ data class UpdateManifest(
                 UpdateManifest(
                     versionCode = json.getLong("version_code"),
                     versionName = json.getString("version_name"),
-                    downloadUrl = json.getString("download_url"),
-                    size = json.getLong("size"),
-                    sha256 = json.getString("sha256").lowercase(),
-                ).takeIf {
-                    it.versionCode > 0 &&
-                        it.versionName.isNotBlank() &&
-                        it.downloadUrl.startsWith(urlPrefix) &&
-                        it.size in 1..MAX_APK_BYTES &&
-                        SHA256_HEX.matches(it.sha256)
-                }
+                ).takeIf { it.versionCode > 0 && it.versionName.isNotBlank() }
             } catch (e: JSONException) {
                 null
             }

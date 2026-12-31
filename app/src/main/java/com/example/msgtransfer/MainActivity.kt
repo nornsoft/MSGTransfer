@@ -37,12 +37,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.msgtransfer.security.OwnerAuth
 import com.example.msgtransfer.security.hasSmsPermission
 import com.example.msgtransfer.security.isDeviceSecure
+import com.example.msgtransfer.ui.AboutScreen
 import com.example.msgtransfer.ui.AppViewModel
 import com.example.msgtransfer.ui.BindScreen
 import com.example.msgtransfer.ui.ConsentScreen
 import com.example.msgtransfer.ui.MainScreen
 import com.example.msgtransfer.ui.SettingsScreen
-import com.example.msgtransfer.ui.UpdateState
 import com.example.msgtransfer.ui.theme.MSGTransferTheme
 
 /** FragmentActivity is required by BiometricPrompt. */
@@ -70,11 +70,6 @@ class MainActivity : FragmentActivity() {
             showCancel = false,
         ),
         UNBIND(R.string.unbind_title, R.string.unbind_text, R.string.unbind_confirm),
-        INSTALL_FAILED(
-            R.string.update_install_failed_title, R.string.update_install_failed_text,
-            R.string.action_ok,
-            showCancel = false,
-        ),
     }
 
     private val viewModel: AppViewModel by viewModels()
@@ -133,9 +128,18 @@ class MainActivity : FragmentActivity() {
             onPauseOrDispose {}
         }
         var showSettings by rememberSaveable { mutableStateOf(false) }
+        var showAbout by rememberSaveable { mutableStateOf(false) }
         val bound = state.settings.bound
-        LaunchedEffect(bound) { if (!bound) showSettings = false }
-        BackHandler(enabled = showSettings && bound) { showSettings = false }
+        LaunchedEffect(bound) {
+            if (!bound) {
+                showSettings = false
+                showAbout = false
+            }
+        }
+        // The about screen is opened from settings, so back returns there first.
+        BackHandler(enabled = showSettings && bound) {
+            if (showAbout) showAbout = false else showSettings = false
+        }
 
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             val modifier = Modifier
@@ -162,15 +166,20 @@ class MainActivity : FragmentActivity() {
                     modifier = modifier,
                 )
 
+                showSettings && showAbout -> AboutScreen(
+                    versionName = viewModel.versionName,
+                    onBack = { showAbout = false },
+                    modifier = modifier,
+                )
+
                 showSettings -> SettingsScreen(
                     settings = state.settings,
                     versionName = viewModel.versionName,
                     update = update,
                     onCheckUpdate = { viewModel.checkForUpdate() },
-                    onDownloadUpdate = viewModel::downloadUpdate,
-                    onInstallUpdate = ::installUpdate,
                     onForwardSensitiveChange = { withOwner { viewModel.setForwardSensitive(it) } },
                     onMaskSenderChange = { withOwner { viewModel.setMaskSender(it) } },
+                    onOpenAbout = { showAbout = true },
                     onBack = { showSettings = false },
                     modifier = modifier,
                 )
@@ -183,8 +192,6 @@ class MainActivity : FragmentActivity() {
                     batteryExempt = batteryExempt,
                     actionFailed = actionFailed,
                     update = update,
-                    onDownloadUpdate = viewModel::downloadUpdate,
-                    onInstallUpdate = ::installUpdate,
                     onForwardingChange = ::onForwardingChange,
                     onGrantSms = { dialog = Dialog.SMS_RATIONALE },
                     onRequestBatteryExemption = ::requestBatteryExemption,
@@ -225,7 +232,7 @@ class MainActivity : FragmentActivity() {
         Dialog.SMS_RATIONALE -> launchSmsPermissionRequest()
         Dialog.SMS_DENIED_PERMANENTLY -> openAppSettings()
         Dialog.UNBIND -> withOwner { viewModel.unbind() }
-        Dialog.SMS_DENIED, Dialog.NO_LOCK, Dialog.INSTALL_FAILED -> Unit
+        Dialog.SMS_DENIED, Dialog.NO_LOCK -> Unit
     }
 
     /** Switching off needs nothing; switching on needs the SMS permission and the owner. */
@@ -275,16 +282,6 @@ class MainActivity : FragmentActivity() {
             )
         } catch (e: Exception) {
             // No system screen for this request: the warning stays on the main screen.
-        }
-    }
-
-    /** The system installer asks for confirmation and for the permission to install apps. */
-    private fun installUpdate() {
-        val ready = viewModel.update.value as? UpdateState.Ready ?: return
-        try {
-            startActivity((application as MsgTransferApp).updates.installIntent(ready.apk))
-        } catch (e: Exception) {
-            dialog = Dialog.INSTALL_FAILED
         }
     }
 

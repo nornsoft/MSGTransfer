@@ -1,0 +1,11 @@
+MSGTransfer forwards incoming SMS from your device to your Telegram account through a bot. The interface is in Russian.
+
+* Pairing with a one-time code from the bot
+* Queue with retries when there is no connection
+* Option to exclude verification codes and banking SMS (forwarded by default)
+* Option to mask the sender's number
+* Important actions are confirmed with biometrics or the screen lock
+
+The sender, text and time of each SMS are sent to the server superbot.filesdriver.ru and then to Telegram. The app does not work without this server. No ads or analytics.
+
+Use the app only on devices you own.

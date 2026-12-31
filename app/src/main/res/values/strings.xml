@@ -92,14 +92,14 @@
     <string name="update_up_to_date">Установлена последняя версия.</string>
     <string name="update_check_failed">Не удалось проверить обновления. Повторите позже.</string>
     <string name="update_available">Доступна версия %1$s</string>
-    <string name="update_action_download">Скачать</string>
-    <string name="update_downloading">Загрузка: %1$d %%</string>
-    <string name="update_download_failed">Не удалось скачать обновление или файл повреждён. Повторите попытку.</string>
-    <string name="update_ready">Версия %1$s готова к установке</string>
-    <string name="update_ready_hint">Система может попросить разрешить установку из этого приложения. Привязка и настройки сохранятся.</string>
-    <string name="update_action_install">Установить</string>
-    <string name="update_install_failed_title">Не удалось начать установку</string>
-    <string name="update_install_failed_text">Система не открыла установщик. Перезапустите приложение и скачайте обновление снова.</string>
+    <string name="update_available_hint">Обновите приложение там же, где вы его установили. В F-Droid новая версия может появиться на несколько дней позже.</string>
+
+    <!-- О программе -->
+    <string name="about_title">О программе</string>
+    <string name="about_source_title">Исходный код</string>
+    <string name="about_license_title">Лицензия MIT</string>
+    <string name="about_copyright" translatable="false">Copyright (c) 2026 NorNit</string>
+    <string name="about_license_text" translatable="false">Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</string>
 
     <!-- Коды событий журнала -->
     <string name="event_sent">Доставлено</string>

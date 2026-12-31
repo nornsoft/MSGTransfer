@@ -1,0 +1,1 @@
+First version for F-Droid. The app reports a new version but does not download or install it. Added an About screen.

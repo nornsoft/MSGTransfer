@@ -19,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.msgtransfer"
+        applicationId = "io.github.nornsoft.msgtransfer"
         minSdk = 24
         targetSdk = 37
         versionCode = 4
@@ -56,6 +56,11 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    // F-Droid rejects the encrypted dependency block that AGP adds to the signing data.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 }
 
