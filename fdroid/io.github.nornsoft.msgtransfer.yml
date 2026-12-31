@@ -1,0 +1,31 @@
+# Draft for fdroiddata: copy to metadata/io.github.nornsoft.msgtransfer.yml
+# and replace the commit with the full hash of the v1.0.4 tag.
+AntiFeatures:
+  NonFreeNet:
+    en-US: Depends on Telegram and on the developer's server superbot.filesdriver.ru.
+Categories:
+  - Phone & SMS
+License: MIT
+AuthorName: NorNit
+SourceCode: https://github.com/nornsoft/MSGTransfer
+IssueTracker: https://github.com/nornsoft/MSGTransfer/issues
+
+AutoName: MSGTransfer
+
+RepoType: git
+Repo: https://github.com/nornsoft/MSGTransfer.git
+
+Builds:
+  - versionName: 1.0.4
+    versionCode: 4
+    commit: REPLACE_WITH_FULL_COMMIT_HASH
+    subdir: app
+    gradle:
+      - yes
+    rm:
+      - gradle/gradle-daemon-jvm.properties
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.4
+CurrentVersionCode: 4
