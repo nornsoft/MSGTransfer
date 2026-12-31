@@ -1,125 +1,125 @@
 <resources>
-    <string name="app_name">MSGTransfer</string>
+    <string name="app_name" translatable="false">MSGTransfer</string>
 
-    <!-- Общее -->
-    <string name="action_cancel">Отмена</string>
-    <string name="action_continue">Продолжить</string>
-    <string name="action_ok">Понятно</string>
-    <string name="action_back">Назад</string>
-    <string name="error_action_failed">Не удалось сохранить изменение. Повторите попытку.</string>
-    <string name="error_storage">Не удалось прочитать данные приложения. Пересылка не работает. Перезапустите приложение. Если ошибка повторится, очистите данные приложения в настройках системы и привяжите устройство заново.</string>
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_ok">Got it</string>
+    <string name="action_back">Back</string>
+    <string name="error_action_failed">Couldn\'t save the change. Please try again.</string>
+    <string name="error_storage">Couldn\'t read the app data. Forwarding isn\'t working. Restart the app. If the error persists, clear the app data in system settings and link the device again.</string>
 
-    <!-- Согласие -->
-    <string name="consent_title">Пересылка SMS в Telegram</string>
-    <string name="consent_what">Приложение читает входящие SMS на этом устройстве и отправляет отправителя, текст и время получения на сервер superbot.filesdriver.ru, который пересылает их в ваш Telegram-бот.</string>
-    <string name="consent_excluded">Сообщения с кодами подтверждения и банковские сообщения пересылаются по умолчанию. Их можно исключить в настройках. Определение автоматическое, поэтому часть таких сообщений может быть распознана неверно.</string>
-    <string name="consent_control">Пересылку можно выключить в любой момент на главном экране. Включение, привязка, отвязка и смена настроек подтверждаются биометрией или PIN-кодом устройства.</string>
-    <string name="consent_checkbox">Я владелец этого устройства и согласен на пересылку входящих SMS</string>
-    <string name="consent_accept">Согласен</string>
+    <!-- Consent -->
+    <string name="consent_title">SMS forwarding to Telegram</string>
+    <string name="consent_what">The app reads incoming SMS on this device and sends the sender, text and time of receipt to the superbot.filesdriver.ru server, which forwards them to your Telegram bot.</string>
+    <string name="consent_excluded">Messages with verification codes and bank messages are forwarded by default. You can exclude them in settings. Detection is automatic, so some of these messages may be recognized incorrectly.</string>
+    <string name="consent_control">You can turn forwarding off at any time on the main screen. Turning it on, linking, unlinking and changing settings are confirmed with biometrics or the device PIN.</string>
+    <string name="consent_checkbox">I own this device and agree to the forwarding of incoming SMS</string>
+    <string name="consent_accept">I agree</string>
 
-    <!-- Привязка -->
-    <string name="bind_title">Привязка устройства</string>
-    <string name="bind_steps">Чтобы получать сообщения в Telegram, подключите устройство. Откройте бота %1$s на устройстве-получателе и отправьте команду /bind. Появившийся код введите в поле ниже.\n\nКод действует 3 минуты и подходит один раз.</string>
-    <string name="bind_share_action">Отправить ссылку себе на телефон</string>
-    <string name="bind_share_text">Чтобы получать сообщения в Telegram, откройте бота %1$s и отправьте команду /bind.</string>
-    <string name="bind_code_label">Код привязки</string>
-    <string name="bind_action">Привязать</string>
-    <string name="bind_limit_hint">Сервер принимает не более 4 попыток за 10 минут. Учитываются и неудачные. При привязке на сервер передаётся модель этого устройства как его название.</string>
-    <string name="bind_notice_token_reset">Сервер отозвал привязку этого устройства. Пересылка остановлена, очередь очищена. Привяжите устройство заново.</string>
-    <string name="bind_notice_key_lost">Сохранённый токен больше не читается на этом устройстве. Пересылка остановлена, очередь очищена. Привяжите устройство заново.</string>
-    <string name="bind_error_format">Введите ровно 8 цифр.</string>
-    <string name="bind_error_invalid_code">Код неверный, просрочен или уже использован. Запросите новый командой /bind.</string>
-    <string name="bind_error_rate_limited">Слишком много попыток. Повторите через %1$d с.</string>
-    <string name="bind_error_rate_limited_unknown">Слишком много попыток. Повторите позже.</string>
-    <string name="bind_error_network">Нет связи с сервером. Проверьте интернет и повторите. Код мог быть уже использован: если он не подойдёт, запросите новый.</string>
-    <string name="bind_error_server">Сервер вернул неожиданный ответ. Повторите позже с новым кодом.</string>
-    <string name="bind_error_client">Сервер отклонил запрос. Повторите с новым кодом.</string>
-    <string name="bind_error_storage">Не удалось сохранить токен на устройстве. Запросите новый код и повторите.</string>
+    <!-- Linking -->
+    <string name="bind_title">Link device</string>
+    <string name="bind_steps">To receive messages in Telegram, link this device. Open the bot %1$s on the receiving device and send the /bind command. Enter the code you get in the field below.\n\nThe code is valid for 3 minutes and works once.</string>
+    <string name="bind_share_action">Send the link to my phone</string>
+    <string name="bind_share_text">To receive messages in Telegram, open the bot %1$s and send the /bind command.</string>
+    <string name="bind_code_label">Linking code</string>
+    <string name="bind_action">Link</string>
+    <string name="bind_limit_hint">The server accepts no more than 4 attempts per 10 minutes, including failed ones. When linking, the model of this device is sent to the server as its name.</string>
+    <string name="bind_notice_token_reset">The server revoked the link for this device. Forwarding has stopped and the queue has been cleared. Link the device again.</string>
+    <string name="bind_notice_key_lost">The saved token can no longer be read on this device. Forwarding has stopped and the queue has been cleared. Link the device again.</string>
+    <string name="bind_error_format">Enter exactly 8 digits.</string>
+    <string name="bind_error_invalid_code">The code is wrong, expired or already used. Request a new one with the /bind command.</string>
+    <string name="bind_error_rate_limited">Too many attempts. Try again in %1$d s.</string>
+    <string name="bind_error_rate_limited_unknown">Too many attempts. Try again later.</string>
+    <string name="bind_error_network">Can\'t reach the server. Check your internet connection and try again. The code may already have been used: if it doesn\'t work, request a new one.</string>
+    <string name="bind_error_server">The server returned an unexpected response. Try again later with a new code.</string>
+    <string name="bind_error_client">The server rejected the request. Try again with a new code.</string>
+    <string name="bind_error_storage">Couldn\'t save the token on the device. Request a new code and try again.</string>
 
-    <!-- Главный экран -->
-    <string name="main_forwarding_title">Пересылка SMS</string>
-    <string name="main_forwarding_on">Включена</string>
-    <string name="main_forwarding_off">Выключена</string>
-    <string name="main_notice_stopped_in_bot">Пересылка остановлена в боте (команда /stop или бот заблокирован). Очередь очищена. Чтобы возобновить, включите пересылку в боте и здесь.</string>
-    <string name="main_warning_sms_permission">Нет разрешения на приём SMS. Сообщения не пересылаются.</string>
-    <string name="main_action_grant_sms">Выдать разрешение</string>
-    <string name="main_warning_battery">Система может останавливать приложение в фоне. Отключите для него оптимизацию батареи.</string>
-    <string name="main_action_battery">Отключить оптимизацию</string>
-    <string name="main_counters_title">Счётчики</string>
-    <string name="main_counter_sent">Отправлено</string>
-    <string name="main_counter_filtered">Отфильтровано ботом</string>
-    <string name="main_counter_skipped">Пропущено (коды и банки)</string>
-    <string name="main_counter_dropped">Отброшено</string>
-    <string name="main_counter_queue">В очереди</string>
-    <string name="main_counter_last_sent">Последняя отправка</string>
-    <string name="main_counter_never">нет</string>
-    <string name="main_action_settings">Настройки</string>
-    <string name="main_action_unbind">Отвязать устройство</string>
-    <string name="main_log_title">Журнал доставки</string>
-    <string name="main_log_empty">Пока нет событий.</string>
+    <!-- Main screen -->
+    <string name="main_forwarding_title">SMS forwarding</string>
+    <string name="main_forwarding_on">On</string>
+    <string name="main_forwarding_off">Off</string>
+    <string name="main_notice_stopped_in_bot">Forwarding was stopped in the bot (the /stop command, or the bot is blocked). The queue has been cleared. To resume, turn forwarding on in the bot and here.</string>
+    <string name="main_warning_sms_permission">No permission to receive SMS. Messages are not being forwarded.</string>
+    <string name="main_action_grant_sms">Grant permission</string>
+    <string name="main_warning_battery">The system may stop the app in the background. Turn off battery optimization for it.</string>
+    <string name="main_action_battery">Turn off optimization</string>
+    <string name="main_counters_title">Counters</string>
+    <string name="main_counter_sent">Sent</string>
+    <string name="main_counter_filtered">Filtered by the bot</string>
+    <string name="main_counter_skipped">Skipped (codes and banks)</string>
+    <string name="main_counter_dropped">Dropped</string>
+    <string name="main_counter_queue">Queued</string>
+    <string name="main_counter_last_sent">Last sent</string>
+    <string name="main_counter_never">never</string>
+    <string name="main_action_settings">Settings</string>
+    <string name="main_action_unbind">Unlink device</string>
+    <string name="main_log_title">Delivery log</string>
+    <string name="main_log_empty">No events yet.</string>
     <string name="main_log_http">HTTP %1$d</string>
     <string name="main_log_id">id %1$s</string>
 
-    <!-- Диалоги -->
-    <string name="sms_rationale_title">Разрешение на приём SMS</string>
-    <string name="sms_rationale_text">Чтобы пересылать входящие SMS, приложению нужно разрешение на их приём. Оно используется только для пересылки в ваш Telegram-бот. Отправлять SMS и читать старые сообщения приложение не может.</string>
-    <string name="sms_denied_title">Разрешение не выдано</string>
-    <string name="sms_denied_text">Без разрешения на приём SMS пересылка не включится.</string>
-    <string name="sms_denied_permanently_text">Без разрешения на приём SMS пересылка не включится. Его можно выдать в настройках приложения, в разделе «Разрешения». Если разрешение недоступно для выбора, на экране «О приложении» откройте меню ⋮ и выберите «Разрешить ограниченные настройки»: так система защищает SMS от приложений, установленных из APK.</string>
-    <string name="sms_denied_open_settings">Открыть настройки</string>
-    <string name="unbind_title">Отвязать устройство?</string>
-    <string name="unbind_text">Токен и очередь будут удалены с этого устройства, пересылка выключится. Запись об устройстве на сервере приложение не удаляет. Для новой привязки потребуется код из бота.</string>
-    <string name="unbind_confirm">Отвязать</string>
-    <string name="no_lock_title">Нет блокировки экрана</string>
-    <string name="no_lock_text">Установите PIN-код, графический ключ или пароль в настройках устройства. Без блокировки экрана нельзя включить пересылку, привязать или отвязать устройство и изменить настройки.</string>
+    <!-- Dialogs -->
+    <string name="sms_rationale_title">Permission to receive SMS</string>
+    <string name="sms_rationale_text">To forward incoming SMS, the app needs permission to receive them. It is used only for forwarding to your Telegram bot. The app cannot send SMS or read old messages.</string>
+    <string name="sms_denied_title">Permission not granted</string>
+    <string name="sms_denied_text">Forwarding can\'t be turned on without permission to receive SMS.</string>
+    <string name="sms_denied_permanently_text">Forwarding can\'t be turned on without permission to receive SMS. You can grant it in the app settings, under \"Permissions\". If the permission can\'t be selected, open the ⋮ menu on the \"App info\" screen and choose \"Allow restricted settings\": this is how the system protects SMS from apps installed from an APK.</string>
+    <string name="sms_denied_open_settings">Open settings</string>
+    <string name="unbind_title">Unlink device?</string>
+    <string name="unbind_text">The token and the queue will be deleted from this device, and forwarding will be turned off. The app does not delete the device record on the server. You will need a code from the bot to link again.</string>
+    <string name="unbind_confirm">Unlink</string>
+    <string name="no_lock_title">No screen lock</string>
+    <string name="no_lock_text">Set up a PIN, pattern or password in the device settings. Without a screen lock you can\'t turn forwarding on, link or unlink the device, or change settings.</string>
 
-    <!-- Подтверждение владельца -->
-    <string name="auth_title">Подтвердите, что вы владелец</string>
-    <string name="auth_subtitle">Биометрия или блокировка экрана</string>
+    <!-- Owner confirmation -->
+    <string name="auth_title">Confirm you are the owner</string>
+    <string name="auth_subtitle">Biometrics or screen lock</string>
 
-    <!-- Настройки -->
-    <string name="settings_title">Настройки</string>
-    <string name="settings_note">Изменение настроек подтверждается биометрией или PIN-кодом. Настройки действуют на новые сообщения.</string>
-    <string name="settings_forward_sensitive_title">Пересылать коды и банковские SMS</string>
-    <string name="settings_forward_sensitive_text">Если выключить, такие сообщения не будут пересылаться и сохраняться.</string>
-    <string name="settings_mask_sender_title">Скрывать номер отправителя</string>
-    <string name="settings_mask_sender_text">Вместо полного номера отправляется маска вида +790****4567.</string>
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_note">Changes to settings are confirmed with biometrics or PIN. Settings apply to new messages.</string>
+    <string name="settings_forward_sensitive_title">Forward codes and bank SMS</string>
+    <string name="settings_forward_sensitive_text">If turned off, these messages will not be forwarded or stored.</string>
+    <string name="settings_mask_sender_title">Hide sender number</string>
+    <string name="settings_mask_sender_text">A mask such as +790****4567 is sent instead of the full number.</string>
 
-    <!-- Обновление -->
-    <string name="update_installed_version">Версия %1$s</string>
-    <string name="update_action_check">Проверить обновления</string>
-    <string name="update_checking">Проверяем…</string>
-    <string name="update_up_to_date">Установлена последняя версия.</string>
-    <string name="update_check_failed">Не удалось проверить обновления. Повторите позже.</string>
-    <string name="update_available">Доступна версия %1$s</string>
-    <string name="update_available_hint">Обновите приложение там же, где вы его установили. В F-Droid новая версия может появиться на несколько дней позже.</string>
+    <!-- Updates -->
+    <string name="update_installed_version">Version %1$s</string>
+    <string name="update_action_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_up_to_date">You have the latest version.</string>
+    <string name="update_check_failed">Couldn\'t check for updates. Try again later.</string>
+    <string name="update_available">Version %1$s is available</string>
+    <string name="update_available_hint">Update the app from the same place you installed it. A new version may appear in F-Droid a few days later.</string>
 
-    <!-- О программе -->
-    <string name="about_title">О программе</string>
-    <string name="about_source_title">Исходный код</string>
-    <string name="about_license_title">Лицензия MIT</string>
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_source_title">Source code</string>
+    <string name="about_license_title">MIT License</string>
     <string name="about_copyright" translatable="false">Copyright (c) 2026 NorNit</string>
     <string name="about_license_text" translatable="false">Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</string>
 
-    <!-- Коды событий журнала -->
-    <string name="event_sent">Доставлено</string>
-    <string name="event_filtered">Отфильтровано ботом</string>
-    <string name="event_duplicate">Уже было доставлено</string>
-    <string name="event_queued">Поставлено в очередь</string>
-    <string name="event_skipped_sensitive">Пропущено: код или банк</string>
-    <string name="event_retry">Не доставлено, будет повтор</string>
-    <string name="event_in_progress">Обрабатывается сервером, повтор</string>
-    <string name="event_rate_limited">Лимит запросов, пауза</string>
-    <string name="event_rejected">Отклонено сервером, удалено</string>
-    <string name="event_expired">Удалено: хранилось дольше 24 ч</string>
-    <string name="event_decrypt_failed">Удалено: не удалось расшифровать</string>
-    <string name="event_storage_error">Не сохранено: ошибка шифрования</string>
-    <string name="event_token_reset">Привязка отозвана сервером</string>
-    <string name="event_forwarding_stopped">Пересылка остановлена в боте</string>
-    <string name="event_bound">Устройство привязано</string>
-    <string name="event_unbound">Устройство отвязано</string>
-    <string name="event_forwarding_on">Пересылка включена</string>
-    <string name="event_forwarding_off">Пересылка выключена, очередь очищена</string>
-    <string name="event_worker_error">Внутренняя ошибка отправки, будет повтор</string>
-    <string name="event_unknown">Событие</string>
+    <!-- Log event codes -->
+    <string name="event_sent">Delivered</string>
+    <string name="event_filtered">Filtered by the bot</string>
+    <string name="event_duplicate">Already delivered</string>
+    <string name="event_queued">Added to queue</string>
+    <string name="event_skipped_sensitive">Skipped: code or bank</string>
+    <string name="event_retry">Not delivered, will retry</string>
+    <string name="event_in_progress">Being processed by the server, retrying</string>
+    <string name="event_rate_limited">Request limit, pausing</string>
+    <string name="event_rejected">Rejected by the server, deleted</string>
+    <string name="event_expired">Deleted: stored for over 24 h</string>
+    <string name="event_decrypt_failed">Deleted: couldn\'t decrypt</string>
+    <string name="event_storage_error">Not saved: encryption error</string>
+    <string name="event_token_reset">Link revoked by the server</string>
+    <string name="event_forwarding_stopped">Forwarding stopped in the bot</string>
+    <string name="event_bound">Device linked</string>
+    <string name="event_unbound">Device unlinked</string>
+    <string name="event_forwarding_on">Forwarding turned on</string>
+    <string name="event_forwarding_off">Forwarding turned off, queue cleared</string>
+    <string name="event_worker_error">Internal sending error, will retry</string>
+    <string name="event_unknown">Event</string>
 </resources>

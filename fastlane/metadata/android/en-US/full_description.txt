@@ -1,4 +1,4 @@
-MSGTransfer forwards incoming SMS from your device to your Telegram account through a bot. The interface is in Russian.
+MSGTransfer forwards incoming SMS from your device to your Telegram account through a bot. The interface is available in English and Russian.
 
 * Pairing with a one-time code from the bot
 * Queue with retries when there is no connection

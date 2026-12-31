@@ -23,3 +23,7 @@ signing.properties
 /tools/python/
 /.scratch/
 /.kotlin/
+
+# Markdown files are never published, except the root README.md
+*.[mM][dD]
+!/README.md
